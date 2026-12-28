@@ -9,7 +9,7 @@ int main() {
     int t;
     cin >> t;
 
-    vector<int> ans(t);
+    vector<int> answers(t);
 
     for (int tc = 0; tc < t; tc++) {
         int n, m;
@@ -23,49 +23,25 @@ int main() {
             freq[a]++;
         }
 
-        vector<pair<int, int>> best(m + 2, {0, -1});
-
-        for (int i = m; i >= 1; i--) {
-            best[i] = best[i + 1];
-
-            if (freq[i] > best[i].first) {
-                best[i] = {freq[i], i};
-            }
-        }
-
-        int result = 0;
-        int greater = 0;
+        int ans = 0;
 
         for (int x = 1; x <= m; x++) {
+            int cnt = freq[x];
 
-            int extra = (2 * x <= m) ? freq[2 * x] : 0;
-
-            result = max(result, freq[x] + greater + extra);
-
-            int mx = best[x + 1].first;
-            int idx = best[x + 1].second;
-
-            if (idx == 2 * x) {
-                mx = 0;
-
-                for (int j = x + 1; j <= m; j++) {
-                    if (j != 2 * x) {
-                        mx = max(mx, freq[j]);
-                    }
+            for (int i = x + 1; i <= m; i++) {
+                if (i - x == x) {
+                    cnt += freq[i];
                 }
             }
 
-            result = max(result, freq[x] + mx);
-
-            greater += freq[x];
+            ans = max(ans, cnt);
         }
 
-        ans[tc] = result;
+        answers[tc] = ans;
     }
 
-    // Print all answers sequentially
     for (int i = 0; i < t; i++) {
-        cout << ans[i] << '\n';
+        cout << answers[i] << '\n';
     }
 
     return 0;
